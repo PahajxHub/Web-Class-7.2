@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi CLASS 7.2</title>
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-glow: rgba(99, 102, 241, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a, .nav-links button.nav-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 0;
+        }
+
+        .nav-links a:hover, .nav-links button.nav-btn:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a.active, .nav-links button.nav-btn.active {
+            color: var(--text-main);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 99px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, #a5b4fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 20px var(--glass-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .live-bar {
+            margin-top: 60px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            backdrop-filter: blur(12px);
+        }
+
+        .live-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .live-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .live-item strong {
+            color: var(--text-main);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .member-card {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .member-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 220px;
+            border: 1px solid var(--card-border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .student-toolbar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 36px;
+        }
+
+        .student-search {
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+        }
+
+        .student-search input {
+            width: 100%;
+            padding: 12px 18px 12px 42px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .student-search input:focus {
+            border-color: var(--primary);
+        }
+
+        .student-search i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 18px;
+        }
+
+        .student-card {
+            text-align: center;
+            padding: 20px 12px;
+        }
+
+        .student-card .avatar {
+            width: 64px;
+            height: 64px;
+            font-size: 1.6rem;
+        }
+
+        .student-card .roll {
+            display: inline-block;
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .student-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .student-count {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 0;
+            display: none;
+        }
+
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid var(--card-border);
+            padding: 40px 0 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--card-border);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-hero {
+            padding: 150px 0 40px;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== JADWAL PELAJARAN ===== */
+        .day-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 44px;
+        }
+
+        .day-tab {
+            padding: 10px 22px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .day-tab:hover {
+            color: var(--text-main);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .day-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 18px var(--glass-glow);
+        }
+
+        .schedule-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .schedule-day-title {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 0 4px;
+        }
+
+        .schedule-day-title h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .schedule-day-title span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 18px 22px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-item:hover {
+            transform: translateX(4px);
+            border-color: var(--card-border);
+            border-left-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .schedule-time {
+            flex-shrink: 0;
+            width: 108px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+        }
+
+        .schedule-divider {
+            width: 1px;
+            align-self: stretch;
+            background: var(--card-border);
+        }
+
+        .schedule-info h4 {
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .schedule-info p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .schedule-icon {
+            margin-left: auto;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.12);
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .schedule-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 0;
+        }
+
+        .schedule-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+
+        .schedule-note code {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            padding: 2px 8px;
+            border-radius: 6px;
+            color: #a5b4fc;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 24px;
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .live-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .student-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+
+            .schedule-item {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .schedule-divider {
+                display: none;
+            }
+
+            .schedule-time {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <button class="logo" data-page="beranda">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>CLASS 7.2</span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><button class="nav-btn" data-page="beranda" data-scroll="home">Beranda</button></li>
+                <li><button class="nav-btn" data-page="beranda" data-scroll="struktur">Pengurus</button></li>
+                <li><button class="nav-btn" data-page="beranda" data-scroll="galeri">Galeri</button></li>
+                <li><button class="nav-btn" data-page="siswa">Daftar Siswa</button></li>
+                <li><button class="nav-btn" data-page="jadwal">Jadwal Pelajaran</button></li>
+            </ul>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HALAMAN 1: BERANDA -->
+    <div class="page active" id="page-beranda">
+
+        <header class="hero" id="home">
+            <div class="container">
+                <div class="badge">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span id="greetingText">Selamat Datang!</span>
+                </div>
+                <h1>Rumah Digital Bagi <br><span class="gradient-text">Generasi Penerus Bangsa</span></h1>
+                <p>Wadah kolaborasi, informasi kegiatan, serta ruang berbagi kenangan seluruh siswa CLASS 7.2.</p>
+
+                <div class="hero-buttons">
+                    <a href="#struktur" class="btn btn-primary" data-scroll="struktur">
+                        <i class="fa-solid fa-user-group"></i> Lihat Pengurus
+                    </a>
+                    <a href="#galeri" class="btn btn-secondary" data-scroll="galeri">
+                        <i class="fa-solid fa-images"></i> Galeri Kenangan
+                    </a>
+                </div>
+
+                <div class="live-bar">
+                    <div class="live-item">
+                        <i class="fa-regular fa-clock"></i>
+                        <div>Waktu: <strong id="liveClock">00:00:00 WIB</strong></div>
+                    </div>
+                    <div class="live-item">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <div>Wali Kelas: <strong>Bu Maimunah</strong></div>
+                    </div>
+                    <div class="live-item">
+                        <i class="fa-solid fa-user-group"></i>
+                        <div>Jumlah Siswa: <strong>32 Murid</strong></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="struktur">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Pengurus Kelas</h2>
+                    <p>Teman-teman yang berdedikasi membantu kelancaran kegiatan kelas</p>
+                </div>
+
+                <div class="structure-grid">
+                    <div class="card member-card">
+                        <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+                        <h4>ALWY</h4>
+                        <p>Ketua Kelas</p>
+                    </div>
+                    <div class="card member-card">
+                        <div class="avatar"><i class="fa-solid fa-user-check"></i></div>
+                        <h4>ZHAFIRA</h4>
+                        <p>Wakil Ketua</p>
+                    </div>
+                    <div class="card member-card">
+                        <div class="avatar"><i class="fa-solid fa-pen-nib"></i></div>
+                        <h4>FAHRAISA DAN SHAFA</h4>
+                        <p>Sekretaris</p>
+                    </div>
+                    <div class="card member-card">
+                        <div class="avatar"><i class="fa-solid fa-wallet"></i></div>
+                        <h4>KUGY DAN NAZRA</h4>
+                        <p>Bendahara</p>
+                    </div>
+                    <div class="card member-card">
+                        <div class="avatar"><i class="fa-solid fa-hands-praying"></i></div>
+                        <h4>Muzakki Dan Azzam</h4>
+                        <p>Keagamaan</p>
+                    </div>
+                    <div class="card member-card">
+                        <div class="avatar"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4>Fuad Dan Syakira</h4>
+                        <p>Keamanan</p>
+                    </div>
+                    <div class="card member-card">
+                        <div class="avatar"><i class="fa-solid fa-broom"></i></div>
+                        <h4>Amelia Dan Shahirra
+                        <p>Kebersihan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeri" style="background: rgba(0, 0, 0, 0.15);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Semua Kenangan Di Class 7.2</h2>
+                    <p>Momen Yang Tidak Akan Dilupakan Sepanjang Masa</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Belajar Bersama">
+                        <div class="gallery-overlay">
+                            <p>Diskusi Kelompok Perpustakaan</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" alt="Acara Kelas">
+                        <div class="gallery-overlay">
+                            <p>Keseruan Acara Classmeet</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Foto Bersama">
+                        <div class="gallery-overlay">
+                            <p>Ulang Tahun Wali Kelas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <p>&copy; 2026 CLASS 7.2. CREDIT BY SKY</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- HALAMAN 2: DAFTAR SISWA -->
+    <div class="page" id="page-siswa">
+
+        <header class="page-hero">
+            <div class="container">
+                <div class="badge">
+                    <i class="fa-solid fa-users-line"></i>
+                    <span>32 Murid CLASS 7.2</span>
+                </div>
+                <h1>Daftar Siswa</h1>
+                <p>Kenalan yuk sama seluruh teman satu kelas di CLASS 7.2.</p>
+            </div>
+        </header>
+
+        <section>
+            <div class="container">
+                <div class="student-toolbar">
+                    <div class="student-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="studentSearch" placeholder="Cari nama siswa...">
+                    </div>
+                </div>
+
+                <div class="student-grid" id="studentGrid"></div>
+
+                <p class="empty-state" id="emptyState">Nama siswa tidak ditemukan.</p>
+
+                <p class="student-count" id="studentCount"></p>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <p>&copy; 2026 CLASS 7.2. CREDIT BY SKY</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- HALAMAN 3: JADWAL PELAJARAN -->
+    <div class="page" id="page-jadwal">
+
+        <header class="page-hero">
+            <div class="container">
+                <div class="badge">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>Senin — Jumat</span>
+                </div>
+                <h1>Jadwal Pelajaran</h1>
+                <p>Jadwal mata pelajaran harian CLASS 7.2, Dari Hari Senin-Jumat.</p>
+            </div>
+        </header>
+
+        <section>
+            <div class="container">
+                <div class="day-tabs" id="dayTabs"></div>
+
+                <div class="schedule-wrap">
+                    <div class="schedule-day-title">
+                        <h3 id="scheduleDayName">Senin</h3>
+                        <span id="scheduleDayCount"></span>
+                    </div>
+                    <div class="schedule-list" id="scheduleList"></div>
+                </div>
+
+                <p class="schedule-note">Mata Pelajaran Class 7.2 Dari Hari Senin - Jumat <code>Class 7.2</code></p>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <p>&copy; 2026 CLASS 7.2. CREDIT BY SKY</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT (INTERAKTIF) -->
+    <script>
+        // ==========================================
+        // DATA SISWA               
+        // ==========================================
+        const students = [
+            { no: 1,  name: "Abdul hamid", photo: "https://ganga--link--ghhzdp9sv8hk.code.run/i/miuhdl58.jpg" },
+            { no: 2,  name: "Abdul Rasyid Eka Putra", photo: "" },
+            { no: 3,  name: "Alika Naila Putri", photo: "" },
+            { no: 4,  name: "Alisha Rifda Akbar", photo: "" },
+            { no: 5,  name: "Almeera Raya Pramaswari", photo: "" },
+            { no: 6,  name: "Alwy Riyadh", photo: "" },
+            { no: 7,  name: "Amelia Nafisa Zahra", photo: "" },
+            { no: 8,  name: "Ayudya Khairunisa", photo: "" },
+            { no: 9,  name: "Azzam Alghifari Iskandar", photo: "" },
+            { no: 10, name: "Danish Abbi Setya", photo: "" },
+            { no: 11, name: "Dealova Hafizh Fiqih Mirsuan", photo: "" },
+            { no: 12, name: "Demia Amanda Risty", photo: "" },
+            { no: 13, name: "Fahraisa Nopihanti Diahnoor", photo: "" },
+            { no: 14, name: "Fuad Rifat Dhiya", photo: "" },
+            { no: 15, name: "KaisarRahman Azhari", photo: "" },
+            { no: 16, name: "Kayla Aqilah Latisha", photo: "" },
+            { no: 17, name: "Kimora Adiba Herdianto", photo: "" },
+            { no: 18, name: "Kugy Hikaru CharmaRaisyah", photo: "" },
+            { no: 19, name: "Mikhaila Bilqis", photo: "" },
+            { no: 20, name: "Muhanmmad Abdul Fattah", photo: "" },
+            { no: 21, name: "Muhammad Izzam Ramadhani", photo: "" },
+            { no: 22, name: "Muhammad Rauf Khasyafani", photo: "" },
+            { no: 23, name: "Muhammad Syafiq Safa", photo: ""  },
+            { no: 24, name: "Muhammad Zidane Maulana", photo: "" },
+            { no: 25, name: "Muzakki Taufiqillah Abu Bakar", photo: "" },
+            { no: 26, name: "Sadira Okalani Hakim", photo: "" },
+            { no: 27, name: "Sayyidah Nazra", photo: "" },
+            { no: 28, name: "Shafa Khaulani Gunawan", photo: "" },
+            { no: 29, name: "Shahirra Adillia", photo: "" },
+            { no: 30, name: "Syakira Kamilia", photo: "" },
+            { no: 31, name: "Tsabita Nadhifatur Rasyid", photo: "" },
+            { no: 32, name: "Zhafira Alliza Putri", photo: "" },
+        ];
+
+        function renderStudents(filter = "") {
+            const grid = document.getElementById('studentGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countEl = document.getElementById('studentCount');
+            const query = filter.trim().toLowerCase();
+
+            const filtered = students.filter(s => s.name.toLowerCase().includes(query));
+
+            grid.innerHTML = filtered.map(s => `
+                <div class="card student-card">
+                    <span class="roll">No. ${String(s.no).padStart(2, '0')}</span>
+                    <div class="avatar">
+                        ${s.photo ? `<img src="${s.photo}" alt="${s.name}">` : `<i class="fa-solid fa-user"></i>`}
+                    </div>
+                    <h4>${s.name}</h4>
+                </div>
+            `).join('');
+
+            emptyState.style.display = filtered.length === 0 ? 'block' : 'none';
+            countEl.textContent = query
+                ? `Menampilkan ${filtered.length} dari ${students.length} siswa`
+                : `Total ${students.length} siswa di CLASS 7.2`;
+        }
+
+        document.getElementById('studentSearch').addEventListener('input', (e) => {
+            renderStudents(e.target.value);
+        });
+
+        renderStudents();
+
+        // ==========================================
+        // DATA JADWAL PELAJARAN — EDIT DI SINI
+        // "time"    → jam pelajaran, contoh "07:00 - 08:30"
+        // "subject" → nama mata pelajaran
+        // "teacher" → nama guru pengajar (boleh dikosongkan "")
+        // "icon"    → nama ikon Font Awesome, contoh "fa-square-root-variable"
+        // Tambah atau hapus baris sesuai kebutuhan kelasmu.
+        // ==========================================
+        const schedule = {
+            Senin: [
+                { time: "07:40 - 08:20", subject: "IPA", teacher: "Bu Maimunah", icon: "fa-flask" },
+                { time: "08:20 - 09:40", subject: "Matematika", teacher: "Bu Nurmadiah", icon: "fa-square-root-variable" },
+                { time: "09:40 - 10:00", subject: "Istirahat", icon: "fa-mug-hot" },
+                { time: "10:00 - 11:20", subject: "Pendidikan Pancasila", teacher: "Bu Siti Aisyah", icon: "fa-people-roof" },
+                { time: "11:20 - 12:00", subject: "Seni Budaya Keterampilan", teacher: "Bu Ida Farida", icon: "fa-palette" },
+                { time: "12:00 - 13:00", subject: "Istirahat", icon: "fa-mosque" },
+                { time: "13:00 - 13:40", subject: "Seni Budaya Keterampilan", teacher: "Bu Ida Farida", icon: "fa-palette" },
+                { time: "13:40 - 15:00", subject: "Bahasa Indonesia", teacher: "Bu Hj Herlina", icon: "fa-book-open" },
+            ],
+            Selasa: [
+                { time: "07:00 - 08:30", subject: "IPS", teacher: "Bu Dewi", icon: "fa-earth-asia" },
+                { time: "08:30 - 10:00", subject: "Bahasa Inggris", teacher: "Bu Nadia", icon: "fa-language" },
+                { time: "10:15 - 11:45", subject: "Matematika", teacher: "Bu Maimunah", icon: "fa-square-root-variable" },
+                { time: "12:30 - 14:00", subject: "Seni Budaya", teacher: "Pak Doni", icon: "fa-palette" },
+            ],
+            Rabu: [
+                { time: "07:00 - 08:30", subject: "PJOK", teacher: "Pak Bayu", icon: "fa-person-running" },
+                { time: "08:30 - 10:00", subject: "Bahasa Indonesia", teacher: "Pak Rudi", icon: "fa-book-open" },
+                { time: "10:15 - 11:45", subject: "IPA", teacher: "Bu Sari", icon: "fa-flask" },
+                { time: "12:30 - 14:00", subject: "Informatika", teacher: "Pak Fajar", icon: "fa-laptop-code" },
+            ],
+            Kamis: [
+                { time: "07:00 - 08:30", subject: "Matematika", teacher: "Bu Maimunah", icon: "fa-square-root-variable" },
+                { time: "08:30 - 10:00", subject: "IPS", teacher: "Bu Dewi", icon: "fa-earth-asia" },
+                { time: "10:15 - 11:45", subject: "Bahasa Inggris", teacher: "Bu Nadia", icon: "fa-language" },
+                { time: "12:30 - 14:00", subject: "Prakarya", teacher: "Bu Lina", icon: "fa-scissors" },
+            ],
+            Jumat: [
+                { time: "07:00 - 08:30", subject: "Pendidikan Agama", teacher: "Pak Yusuf", icon: "fa-mosque" },
+                { time: "08:30 - 10:00", subject: "PPKn", teacher: "Bu Ratih", icon: "fa-landmark" },
+                { time: "10:15 - 11:30", subject: "Bahasa Indonesia", teacher: "Pak Rudi", icon: "fa-book-open" },
+            ],
+        };
+
+        const dayNames = Object.keys(schedule);
+        let activeDay = dayNames[0];
+
+        function renderDayTabs() {
+            const tabsEl = document.getElementById('dayTabs');
+            tabsEl.innerHTML = dayNames.map(day => `
+                <button class="day-tab ${day === activeDay ? 'active' : ''}" data-day="${day}">${day}</button>
+            `).join('');
+
+            tabsEl.querySelectorAll('.day-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeDay = btn.dataset.day;
+                    renderDayTabs();
+                    renderScheduleList();
+                });
+            });
+        }
+
+        function renderScheduleList() {
+            const listEl = document.getElementById('scheduleList');
+            const nameEl = document.getElementById('scheduleDayName');
+            const countEl = document.getElementById('scheduleDayCount');
+            const items = schedule[activeDay] || [];
+
+            nameEl.textContent = activeDay;
+            countEl.textContent = `${items.length} mata pelajaran`;
+
+            listEl.innerHTML = items.length ? items.map(item => `
+                <div class="schedule-item">
+                    <div class="schedule-time">${item.time}</div>
+                    <div class="schedule-divider"></div>
+                    <div class="schedule-info">
+                        <h4>${item.subject}</h4>
+                        ${item.teacher ? `<p>${item.teacher}</p>` : ''}
+                    </div>
+                    <div class="schedule-icon"><i class="fa-solid ${item.icon || 'fa-book'}"></i></div>
+                </div>
+            `).join('') : `<p class="schedule-empty">Belum ada jadwal untuk hari ini.</p>`;
+        }
+
+        function initDayByToday() {
+            const jsDay = new Date().getDay(); // 0 = Minggu, 1 = Senin, ...
+            const map = { 1: "Senin", 2: "Selasa", 3: "Rabu", 4: "Kamis", 5: "Jumat" };
+            if (map[jsDay] && dayNames.includes(map[jsDay])) {
+                activeDay = map[jsDay];
+            }
+        }
+
+        initDayByToday();
+        renderDayTabs();
+        renderScheduleList();
+
+        // ==========================================
+        // NAVIGASI ANTAR HALAMAN
+        // ==========================================
+        const pages = document.querySelectorAll('.page');
+        const navButtons = document.querySelectorAll('[data-page]');
+
+        function goToPage(pageId, scrollTargetId) {
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+
+            navButtons.forEach(btn => {
+                if (btn.dataset.page) {
+                    btn.classList.toggle('active', btn.dataset.page === pageId && !btn.dataset.scroll);
+                }
+            });
+
+            if (scrollTargetId) {
+                requestAnimationFrame(() => {
+                    document.getElementById(scrollTargetId).scrollIntoView({ behavior: 'smooth' });
+                });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            navLinks.classList.remove('active');
+            const icon = hamburgerBtn.querySelector('i');
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars');
+        }
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                goToPage(btn.dataset.page, btn.dataset.scroll);
+            });
+        });
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = hamburgerBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('liveClock').textContent = `${hours}:${minutes}:${seconds} WIB`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function updateGreeting() {
+            const hours = new Date().getHours();
+            const greetingElement = document.getElementById('greetingText');
+
+            if (hours >= 5 && hours < 11) {
+                greetingElement.textContent = 'Selamat Pagi, Semangat Belajar!';
+            } else if (hours >= 11 && hours < 15) {
+                greetingElement.textContent = 'Selamat Siang, Jangan Lupa Istirahat!';
+            } else if (hours >= 15 && hours < 18) {
+                greetingElement.textContent = 'Selamat Sore, Tetap Produktif!';
+            } else {
+                greetingElement.textContent = 'Selamat Malam, Selamat Beristirahat!';
+            }
+        }
+        updateGreeting();
+    </script>
+</body>
+</html>
